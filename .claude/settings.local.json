@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(prep-teaching-repo)",
+      "Read(//home/elcasnix/.claude/skills/prep-teaching-repo/scripts/**)",
+      "Read(//home/elcasnix/.claude/skills/prep-teaching-repo/references/**)"
+    ]
+  }
+}
