@@ -81,21 +81,28 @@ Each lesson notebook is self-contained: the two CSV datasets feed their respecti
 
 ## How to Run
 
-Clone the repo and install dependencies into a clean Python environment:
+Prerequisites: [Nix](https://nixos.org/download) with flakes enabled.
+
+This repo's Python environment is fully project-local - a `flake.nix` devShell provides Python and `uv`, and `uv` installs every dependency pinned in `pyproject.toml`/`uv.lock` into a `.venv` inside this directory. Nothing is installed system-wide.
 
 ```bash
 git clone https://github.com/ehcastroh-teach/Precision_Recall.git
 cd Precision_Recall
-pip install -r requirements.txt
+
+# Enter the project's dev shell - this also runs `uv sync` automatically
+# the first time, creating .venv with every pinned dependency installed
+nix develop
 ```
 
 Launch Jupyter and open either lesson notebook:
 
 ```bash
-jupyter notebook
+uv run jupyter notebook
 ```
 
-Run all cells top-to-bottom after a clean kernel restart (`Kernel > Restart & Run All`). Start with `01_precision_recall_logistic_regression.ipynb` before `02_precision_recall_svm.ipynb`. Notebook 02 may take several minutes on the `GridSearchCV` step because SVM training with `probability=True` is slower than logistic regression. The homework notebooks have no additional dependencies beyond `requirements.txt` and load their datasets directly from sklearn.
+Run all cells top-to-bottom after a clean kernel restart (`Kernel > Restart & Run All`). Start with `01_precision_recall_logistic_regression.ipynb` before `02_precision_recall_svm.ipynb`. Notebook 02 may take several minutes on the `GridSearchCV` step because SVM training with `probability=True` is slower than logistic regression. The homework notebooks have no additional dependencies beyond `pyproject.toml`/`uv.lock` and load their datasets directly from sklearn.
+
+If you don't use Nix, any Python 3.12+ environment with `uv` installed works the same way: run `uv sync` in place of `nix develop` and use the `uv run ...` commands above unchanged.
 
 ## Key Concepts Glossary
 
